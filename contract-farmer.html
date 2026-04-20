@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>הסכם שליחות ושותפות – חקלאי | ארבע אמותיי</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Frank Ruhl Libre', 'David', serif;
+      background: #f5f0e8;
+      color: #1a1a1a;
+      direction: rtl;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 60px 70px;
+      box-shadow: 0 4px 30px rgba(0,0,0,.15);
+      border-top: 6px solid #2d7a45;
+    }
+
+    .logo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid #ddd;
+    }
+
+    .logo-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-header .brand .icon { font-size: 2.2rem; }
+
+    .logo-header .brand div h1 {
+      font-size: 1.4rem;
+      color: #2d7a45;
+      font-weight: 900;
+    }
+
+    .logo-header .brand div p {
+      font-size: .82rem;
+      color: #888;
+    }
+
+    .doc-meta {
+      text-align: left;
+      font-size: .8rem;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    .doc-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .doc-title h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+
+    .doc-title p {
+      font-size: .9rem;
+      color: #666;
+    }
+
+    .preamble {
+      background: #f9f6ef;
+      border-right: 4px solid #2d7a45;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: .9rem;
+      line-height: 1.9;
+      color: #333;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2d7a45;
+      margin: 24px 0 8px;
+      border-bottom: 1px dashed #ccc;
+      padding-bottom: 4px;
+    }
+
+    p { margin-bottom: 10px; }
+
+    ol, ul {
+      padding-right: 22px;
+      margin-bottom: 12px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    .highlight-box {
+      background: #f0f8f2;
+      border: 1.5px solid #2d7a45;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0;
+    }
+
+    .highlight-box strong { color: #1e5c30; }
+
+    table.pea-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: .88rem;
+    }
+
+    table.pea-table th {
+      background: #2d7a45;
+      color: #fff;
+      padding: 8px 12px;
+      text-align: right;
+    }
+
+    table.pea-table td {
+      padding: 7px 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    table.pea-table tr:nth-child(even) td { background: #f9f9f9; }
+
+    .signature-section {
+      margin-top: 48px;
+      border-top: 1.5px solid #ddd;
+      padding-top: 28px;
+    }
+
+    .sig-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .sig-block {
+      flex: 1;
+      text-align: center;
+    }
+
+    .sig-block .sig-line {
+      border-bottom: 1.5px solid #333;
+      margin-bottom: 6px;
+      height: 40px;
+    }
+
+    .sig-block p { font-size: .82rem; color: #666; }
+
+    .footer-note {
+      margin-top: 36px;
+      font-size: .75rem;
+      color: #aaa;
+      text-align: center;
+      border-top: 1px solid #eee;
+      padding-top: 14px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; padding: 40px 50px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="logo-header">
+    <div class="brand">
+      <span class="icon">🌾</span>
+      <div>
+        <h1>ארבע אמותיי</h1>
+        <p>מיזם מצוות התלויות בארץ</p>
+      </div>
+    </div>
+    <div class="doc-meta">
+      מסמך: הסכם שליחות – חקלאי<br />
+      גרסה: 2.0<br />
+      תאריך הפקה: <span id="doc-date"></span>
+    </div>
+  </div>
+
+  <div class="doc-title">
+    <h2>הסכם שליחות ושותפות שדה</h2>
+    <p>בין מיזם "ארבע אמותיי" לבין החקלאי המשתתף</p>
+  </div>
+
+  <div class="preamble">
+    מסמך זה מסדיר את מינוי החקלאי כ<strong>שליח</strong> של כלל השותפים (הקונים)
+    בשדה, לצורך עיבוד הקרקע וקיום המצוות התלויות בארץ על פי ההלכה.
+    מעמד החקלאי הוא של <strong>שליח מלא</strong> ולא אריס — הוא פועל
+    מכוח שליחות מפורשת של הקונים ואינו שותף ביבול.
+  </div>
+
+  <!-- ─── הצדדים ─── -->
+  <h3>א. הצדדים להסכם</h3>
+  <p><strong>המשלחים:</strong> כלל הקונים הרשומים במערכת "ארבע אמותיי" שרכשו זכות שותפות בשדה המפורט להלן.</p>
+  <p><strong>השליח:</strong> _________________________ (שם החקלאי), בעל/מחזיק הקרקע, המכונה להלן "השליח".</p>
+  <p><strong>הנכס:</strong> שדה הממוקם ב-_________________________, מזוהה במערכת המיפוי במספר שדה [FIELD_ID].</p>
+
+  <!-- ─── מהות ─── -->
+  <h3>ב. מהות השליחות</h3>
+  <p>
+    הקונים, כשותפים הלכתיים בשדה, ממנים בזאת את השליח לבצע בשמם ובמקומם
+    את כל הפעולות הנדרשות לעיבוד הקרקע וקיום המצוות המפורטות בהסכם זה.
+  </p>
+  <p>
+    השליחות מבוססת על עקרון <strong>"שלוחו של אדם כמותו"</strong> —
+    כל פעולה שמבצע השליח בשדה נחשבת כאילו בוצעה על ידי כל אחד מהשותפים עצמו.
+  </p>
+
+  <!-- ─── סמכויות ─── -->
+  <h3>ג. סמכויות השליח</h3>
+  <ol>
+    <li>השליח רשאי <strong>להאציל את סמכויותיו לפועלים ועובדים</strong> מטעמו, ובלבד שהוא נושא באחריות כלפי המשלחים.</li>
+    <li>השליח רשאי לנהל את הקרקע כפי שיראה לנכון מבחינה חקלאית — מין הזרע, מועדי קציר, שיטת עיבוד.</li>
+    <li>השליח רשאי להשתמש ביבול לצורכי מכירה מסחרית, לאחר הפרשת כל המצוות המפורטות בסעיף ד'.</li>
+  </ol>
+
+  <!-- ─── חובות ─── -->
+  <h3>ד. חובות השליח – קיום המצוות</h3>
+
+  <p><strong>1. פאה</strong></p>
+  <div class="highlight-box">
+    <p>
+      השליח מחויב להשאיר בקצה השדה <strong>לפחות פריט יבול אחד פיזי</strong>
+      (שיבולת חיטה, אשכול ענבים, קלח תירס וכד') — עוד בעודו מחובר לקרקע.
+      פעולה זו מקיימת את מצוות הפאה מן התורה עבור כל השותפים.
+    </p>
+    <p style="margin-top:8px">
+      בנוסף, מחושבת פאה מינימלית מדרבנן של <strong>1/60 משטח השדה הכולל</strong>.
+      ערך כמות זו, לפי שער השוק של היבול, מועבר לקרן ארבע אמותיי לחלוקה לעניים.
+    </p>
+  </div>
+
+  <p style="margin-top:12px"><strong>טבלת חישוב פאה מינימלית לפי גודל שדה:</strong></p>
+  <table class="pea-table">
+    <thead>
+      <tr>
+        <th>גודל שדה</th>
+        <th>סה"כ חלקות</th>
+        <th>פאה (1/60) – שטח</th>
+        <th>פאה – מספר חלקות</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1 דונם (1,000 מ"ר)</td><td>188</td><td>16.7 מ"ר</td><td>~3 חלקות</td></tr>
+      <tr><td>5 דונם (5,000 מ"ר)</td><td>940</td><td>83.3 מ"ר</td><td>~16 חלקות</td></tr>
+      <tr><td>10 דונם (10,000 מ"ר)</td><td>1,881</td><td>166.7 מ"ר</td><td>~31 חלקות</td></tr>
+      <tr><td>50 דונם (50,000 מ"ר)</td><td>9,403</td><td>833.3 מ"ר</td><td>~157 חלקות</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>2. תרומות ומעשרות</strong></p>
+  <p>השליח, או הרב המפקח מטעמו, יפריש תרומות ומעשרות מהיבול כדת וכדין לפני מכירתו המסחרית.</p>
+
+  <p><strong>3. לקט ושכחה</strong></p>
+  <div style="background:#fff8e1;border:1.5px solid #f9a825;border-radius:6px;padding:12px 16px;margin-bottom:12px;font-size:.88rem;color:#5d4037">
+    <strong style="color:#e65100">הערה:</strong>
+    מצוות לקט ושכחה תלויות בנסיבות הקציר בפועל ואינן ניתנות לקביעה מראש.
+    מצוות אלו אינן חלק מהתחייבות השליח בשלב זה — יטופלו בגרסה עתידית של המיזם.
+  </div>
+
+  <p><strong>4. שמיטה</strong></p>
+  <p>
+    בשנת השמיטה, השליח מתחייב לנהל את השדה בהתאם לדיני שמיטה.
+    מצוות השמיטה מצטרפת לזכות השותפים ללא תוספת תשלום.
+    השליח יתאם עם הרב המפקח את דרך הניהול הנכונה בשנה זו.
+  </p>
+
+  <p><strong>5. ביעור וידוי מעשרות</strong></p>
+  <p>
+    השליח ידווח להנהלת המיזם בשנת הביעור (שנה רביעית ושביעית בשמיטה)
+    על מצב המעשרות, כך שניתן יהיה לתאם עם הקונים אמירת וידוי מעשרות
+    בערב פסח האחרון של שנה זו.
+  </p>
+
+  <p><strong>5. שמיטה</strong></p>
+  <p>
+    בשנת שמיטה, השליח יקיים את דיני שמיטה בשדה. מצוות השמיטה
+    מצטרפת אוטומטית לזכות השותפים ללא תוספת תשלום.
+  </p>
+
+  <!-- ─── קרן ─── -->
+  <h3>ה. קרן ארבע אמותיי לחלוקת מתנות עניים</h3>
+  <p>
+    ערך הפאה המחושבת (1/60 מהיבול), וכן כל מתנות העניים שלא ניתן לקיים
+    בפועל בשדה, יומרו לכסף על פי שווי שוק וייכנסו ל<strong>קרן ארבע אמותיי</strong>.
+    הקרן תחלק את הכספים לעניים הגונים המזוהים על ידי הרב המפקח.
+    חלוקה זו נחשבת לקיום מצוות מתנות העניים עבור כל השותפים.
+  </p>
+
+  <!-- ─── שכר ─── -->
+  <h3>ו. תמורה לחקלאי</h3>
+  <p>
+    בגין שליחותו, יקבל החקלאי <strong>₪50 עבור כל חלקה שנמכרת בשדהו</strong>
+    (מתוך מחיר של ₪300 לחלקה).
+    התשלום יועבר מדי ______ באמצעות ______________________.
+  </p>
+
+  <div style="background:#f0f8f2;border:1.5px solid #2d7a45;border-radius:6px;padding:14px 18px;margin:12px 0">
+    <strong>פירוט הקצאת ₪300 לחלקה:</strong>
+    <table style="width:100%;margin-top:10px;border-collapse:collapse;font-size:.88rem">
+      <tr style="background:#2d7a45;color:#fff">
+        <th style="padding:6px 10px;text-align:right">ייעוד</th>
+        <th style="padding:6px 10px;text-align:right">סכום</th>
+      </tr>
+      <tr><td style="padding:6px 10px;border-bottom:1px solid #ddd">שכר החקלאי / השליח</td><td style="padding:6px 10px;border-bottom:1px solid #ddd"><strong>₪50</strong></td></tr>
+      <tr><td style="padding:6px 10px;border-bottom:1px solid #ddd">ניהול המיזם</td><td style="padding:6px 10px;border-bottom:1px solid #ddd">₪10</td></tr>
+      <tr><td style="padding:6px 10px">הוצאות תפעוליות (סליקה, רב, פרסום, קרן עניים)</td><td style="padding:6px 10px">₪240</td></tr>
+    </table>
+  </div>
+
+  <p>
+    הכנסה זו אינה משנה את מעמד הבעלות המשפטית — הקרקע נשארת
+    רשומה על שם החקלאי בטאבו, ואין בתשלום כדי להקנות לקונים
+    כל זכות קניינית אזרחית.
+  </p>
+
+  <!-- ─── הגנה ─── -->
+  <h3>ז. הגנה משפטית לחקלאי</h3>
+  <ul>
+    <li>כל קונה חותם על ויתור מפורש על זכות לרישום הערת אזהרה בטאבו.</li>
+    <li>כל קונה מוותר על זכות לתביעת פירוק שיתוף בלתי הפיך.</li>
+    <li>לקונים אין זכות כניסה פיזית לשטח, בנייה, מגורים או עיבוד.</li>
+    <li>הקרקע נשארת בשליטה המלאה של החקלאי.</li>
+  </ul>
+
+  <!-- ─── תוקף ─── -->
+  <h3>ח. תוקף ההסכם</h3>
+  <p>
+    הסכם זה תקף לשנה חקלאית אחת מתאריך חתימתו.
+    בסיום השנה, מוחזרת הבעלות ההלכתית לחקלאי מאליה ללא צורך במעשה נוסף.
+    החידוש לשנה הבאה מותנה בהסכמה הדדית.
+  </p>
+
+  <!-- ─── חתימות ─── -->
+  <div class="signature-section">
+    <p style="text-align:center;font-size:.9rem;color:#555;margin-bottom:16px">
+      הצדדים מאשרים בחתימתם כי קראו והבינו את כל תנאי הסכם זה
+    </p>
+    <div class="sig-row">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <p>חתימת החקלאי / השליח</p>
+        <p>תאריך: _______________</p>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <p>חתימת נציג מיזם "ארבע אמותיי"</p>
+        <p>תאריך: _______________</p>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <p>חתימת הרב המפקח</p>
+        <p>תאריך: _______________</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    מסמך זה הופק על ידי מיזם "ארבע אמותיי" ואינו מהווה ייעוץ משפטי.
+    לפני חתימה מומלץ להתייעץ עם עורך דין ופוסק הלכה.
+  </div>
+
+</div>
+
+<script>
+  document.getElementById("doc-date").textContent =
+    new Date().toLocaleDateString("he-IL", { year:"numeric", month:"long", day:"numeric" });
+</script>
+</body>
+</html>

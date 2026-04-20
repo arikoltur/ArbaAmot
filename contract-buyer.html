@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>חוזה רכישה ושטר מכר הלכתי | ארבע אמותיי</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Frank Ruhl Libre', 'David', serif;
+      background: #f5f0e8;
+      color: #1a1a1a;
+      direction: rtl;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 60px 70px;
+      box-shadow: 0 4px 30px rgba(0,0,0,.15);
+      border-top: 6px solid #1e5c30;
+    }
+
+    .logo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid #ddd;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand .icon { font-size: 2.2rem; }
+    .brand h1 { font-size: 1.4rem; color: #2d7a45; font-weight: 900; }
+    .brand p  { font-size: .82rem; color: #888; }
+
+    .doc-meta { text-align: left; font-size: .8rem; color: #999; line-height: 1.6; }
+
+    .doc-title { text-align: center; margin-bottom: 28px; }
+    .doc-title h2 { font-size: 1.5rem; font-weight: 900; color: #1a1a1a; margin-bottom: 4px; }
+    .doc-title p  { font-size: .9rem; color: #666; }
+
+    .preamble {
+      background: #f9f6ef;
+      border-right: 4px solid #c9a227;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: .9rem;
+      line-height: 1.9;
+      color: #333;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e5c30;
+      margin: 24px 0 8px;
+      border-bottom: 1px dashed #ccc;
+      padding-bottom: 4px;
+    }
+
+    p { margin-bottom: 10px; }
+    ol, ul { padding-right: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+
+    .highlight-box {
+      background: #f0f8f2;
+      border: 1.5px solid #2d7a45;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0 16px;
+    }
+
+    .warning-box {
+      background: #fff8e1;
+      border: 1.5px solid #f9a825;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: .88rem;
+      color: #5d4037;
+    }
+
+    .warning-box strong { color: #e65100; }
+
+    .kinyan-box {
+      background: #f5f0ff;
+      border: 1.5px solid #7c3aed;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+    }
+
+    .kinyan-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .kinyan-tag {
+      background: #7c3aed;
+      color: #fff;
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: .78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    table.price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: .88rem;
+    }
+
+    table.price-table th {
+      background: #1e5c30;
+      color: #fff;
+      padding: 8px 12px;
+      text-align: right;
+    }
+
+    table.price-table td {
+      padding: 7px 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    table.price-table tr:nth-child(even) td { background: #f9f9f9; }
+    table.price-table .total-row td { font-weight: 700; background: #f0f8f2; }
+
+    .signature-section {
+      margin-top: 48px;
+      border-top: 1.5px solid #ddd;
+      padding-top: 28px;
+    }
+
+    .sig-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .sig-block { flex: 1; text-align: center; }
+    .sig-block .sig-line { border-bottom: 1.5px solid #333; margin-bottom: 6px; height: 40px; }
+    .sig-block p { font-size: .82rem; color: #666; }
+
+    .footer-note {
+      margin-top: 36px;
+      font-size: .75rem;
+      color: #aaa;
+      text-align: center;
+      border-top: 1px solid #eee;
+      padding-top: 14px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; padding: 40px 50px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="logo-header">
+    <div class="brand">
+      <span class="icon">🌾</span>
+      <div>
+        <h1>ארבע אמותיי</h1>
+        <p>מיזם מצוות התלויות בארץ</p>
+      </div>
+    </div>
+    <div class="doc-meta">
+      מסמך: חוזה רכישה – קונה<br />
+      גרסה: 2.0<br />
+      תאריך הפקה: <span id="doc-date"></span><br />
+      מזהה עסקה: <span id="doc-id"></span>
+    </div>
+  </div>
+
+  <div class="doc-title">
+    <h2>חוזה רכישה ושטר מכר הלכתי</h2>
+    <p>מיזם "ארבע אמותיי" — שותפות בקיום מצוות התלויות בארץ</p>
+  </div>
+
+  <div class="preamble">
+    הסכם זה נערך בין <strong>מיזם "ארבע אמותיי"</strong> (המוכר/המוציא לפועל)
+    לבין <strong id="buyer-name">הקונה הרשום</strong> (להלן: "הקונה"),
+    בגין רכישת זכות שותפות הלכתית בשדה לצורך קיום מצוות התלויות בארץ.
+  </div>
+
+  <!-- ─── מהות ─── -->
+  <h3>א. מהות הרכישה</h3>
+  <p>
+    הקונה רוכש <strong>זכות שותפות הלכתית</strong> בשדה חקלאי בארץ ישראל,
+    המאפשרת קיום מצוות התלויות בארץ. מדובר בקניין <strong>גוף לפרותיו</strong> —
+    רכישת חלק בגוף הקרקע לצורך ופירותיה — לשנה חקלאית אחת.
+  </p>
+
+  <div class="highlight-box">
+    <strong>מה הקונה מקבל:</strong>
+    <ul style="margin-top:8px">
+      <li>שותפות הלכתית כדין בשדה, ביחד עם יתר הקונים</li>
+      <li>קיום מצוות פאה בשמו על ידי שליח בשדה</li>
+      <li>הפרשת תרומות ומעשרות מהיבול בשמו</li>
+      <li>בשנת שמיטה — גם קיום מצוות שמיטה ללא תוספת תשלום</li>
+      <li>חלוקת ערך הפאה לעניים דרך קרן ארבע אמותיי</li>
+    </ul>
+  </div>
+
+  <!-- ─── פרטי העסקה ─── -->
+  <h3>ב. פרטי העסקה</h3>
+  <table class="price-table">
+    <thead>
+      <tr><th>פריט</th><th>פרטים</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>שם השדה</td><td id="field-name">—</td></tr>
+      <tr><td>מיקום</td><td id="field-location">—</td></tr>
+      <tr><td>מספר חלקות שנרכשו</td><td id="cells-count">—</td></tr>
+      <tr><td>שטח כולל</td><td id="cells-area">— מ"ר</td></tr>
+      <tr><td>גודל חלקה</td><td>2.306 × 2.306 מ׳ = 5.32 מ"ר</td></tr>
+      <tr><td>מחיר לחלקה</td><td>₪300 לשנה</td></tr>
+      <tr class="total-row"><td>סה"כ ששולם</td><td id="total-paid">₪—</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ─── קניין ─── -->
+  <h3>ג. אופן הקניין ההלכתי</h3>
+  <p>הקניין מתקיים בשלושה מישורים המשלימים זה את זה:</p>
+  <div class="kinyan-box">
+    <div class="kinyan-row">
+      <span class="kinyan-tag">קניין כסף</span>
+      <span>התשלום שבוצע באתר מהווה מעשה קניין הלכתי.</span>
+    </div>
+    <div class="kinyan-row">
+      <span class="kinyan-tag">קניין שטר</span>
+      <span>מסמך זה הוא שטר המכר המעביר את הזכות ההלכתית לקונה.</span>
+    </div>
+    <div class="kinyan-row">
+      <span class="kinyan-tag">סיטומתא</span>
+      <span>המסחר הדיגיטלי מוכר כמנהג המדינה (סיטומתא) ומחזק את הקניין.</span>
+    </div>
+  </div>
+
+  <!-- ─── שליחות ─── -->
+  <h3>ד. מינוי שליח לקיום המצוות</h3>
+  <p>
+    הקונה ממנה בזאת את <strong>החקלאי בעל השדה ו/או מי שימנה מטעמו</strong>
+    כשליח מלא לביצוע כל המצוות המפורטות להלן.
+    על פי עקרון <em>"שלוחו של אדם כמותו"</em> — פעולות השליח בשדה
+    נחשבות כאילו בוצעו על ידי הקונה עצמו.
+  </p>
+  <p>
+    כיוון שכל הקונים הם <strong>שותפים</strong> בשדה, די בשליח אחד
+    הפועל בשדה כדי שהמצוות תיזקפנה לזכות כולם.
+  </p>
+
+  <!-- ─── מצוות ─── -->
+  <h3>ה. המצוות המבוצעות</h3>
+
+  <p><strong>פאה</strong></p>
+  <p>
+    השליח ישאיר בקצה השדה לפחות <strong>פריט יבול אחד פיזי</strong>
+    (שיבולת, אשכול, קלח) עוד בהיותו מחובר לקרקע — זהו קיום מצוות
+    הפאה מן התורה עבור כל השותפים.
+    ערך הפאה המחושבת (1/60 מהיבול) יועבר לקרן ארבע אמותיי לחלוקה לעניים.
+  </p>
+
+  <p><strong>תרומות ומעשרות</strong></p>
+  <p>
+    הרב המפקח יפריש תרומות ומעשרות מהיבול כדין בשם כל השותפים,
+    לפני כל מכירה מסחרית של היבול.
+  </p>
+
+  <p><strong>לקט ושכחה</strong></p>
+  <div class="warning-box">
+    <strong>הערה:</strong> מצוות לקט ושכחה תלויות בנסיבות הקציר בפועל
+    ואינן ניתנות לקביעה מראש. מצוות אלו אינן מובטחות במסגרת הרכישה הנוכחית
+    ויטופלו כאשר המיזם יפתח פתרון מתאים.
+  </div>
+
+  <p><strong>שמיטה</strong></p>
+  <div class="highlight-box">
+    <p>
+      <strong>🌿 שנת שמיטה:</strong> בשנה השביעית למחזור השמיטה,
+      מצוות השמיטה מצטרפת אוטומטית לזכות הקונה ללא תוספת תשלום.
+      השדה ינוהל לפי דיני שמיטה, והקונה שותף גם במצווה זו.
+    </p>
+    <p style="margin-top:6px;font-size:.87rem;color:#444">
+      מחזור שמיטה נוכחי: שנת שמיטה הבאה — תשפ"ח (2027–2028).
+    </p>
+  </div>
+
+  <p><strong>ביעור וידוי מעשרות</strong></p>
+  <p>
+    בשנת הביעור (שנה רביעית ושביעית בשמיטה) ישלח המיזם לקונה תזכורת
+    לאמירת נוסח וידוי מעשרות בערב פסח האחרון של שנה זו.
+  </p>
+
+  <!-- ─── קרן ─── -->
+  <h3>ו. קרן ארבע אמותיי — מתנות עניים</h3>
+  <p>
+    ערך הפאה המחושבת (1/60 מהיבול) יומר לכסף לפי שווי שוק
+    ויכנס לקרן. הקרן מחלקת את הכספים לעניים הגונים בפיקוח הרב המפקח.
+    חלוקה זו מקיימת את מצוות נתינת הפאה לעניים עבור כל השותפים.
+  </p>
+
+  <!-- ─── הגבלות משפטיות ─── -->
+  <h3>ז. הגבלות ומגבלות הקניין</h3>
+  <p>הקונה מאשר ומצהיר:</p>
+  <ol>
+    <li>הרכישה היא לצרכים <strong>רוחניים-הלכתיים בלבד</strong> — קיום מצוות התלויות בארץ.</li>
+    <li>אין בקניין זה כל זכות <strong>קניינית אזרחית</strong> המוכרת על ידי המדינה.</li>
+    <li>אין זכות לרישום בטאבו, הערת אזהרה, או כל רישום מקרקעין.</li>
+    <li>הקונה מוותר <strong>ויתור מוחלט, סופי ובלתי הפיך</strong> על כל תביעה לפירוק שיתוף — בכל ערכאה שיפוטית בישראל ומחוצה לה.</li>
+    <li>אין לקונה זכות כניסה פיזית לשטח, בנייה, עיבוד, מגורים או כל שימוש פיזי.</li>
+    <li>הקרקע נשארת בשליטה המלאה ובבעלות הרשומה של החקלאי.</li>
+  </ol>
+
+  <!-- ─── פירוט עלות ─── -->
+  <h3>ח. פירוט הקצאת התשלום (₪300 לחלקה)</h3>
+  <table class="price-table">
+    <thead>
+      <tr><th>ייעוד</th><th>סכום</th><th>הסבר</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>שכר החקלאי / השליח</td><td>₪50</td><td>תמורה לביצוע המצוות בשטח</td></tr>
+      <tr><td>ניהול המיזם והיזמות</td><td>₪10</td><td>הפעלת הפלטפורמה</td></tr>
+      <tr><td>הוצאות תפעוליות</td><td>₪240</td><td>סליקה, רב מפקח, פרסום, קרן עניים</td></tr>
+      <tr class="total-row"><td>סה"כ</td><td>₪300</td><td>לחלקה לשנה</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ─── תוקף ─── -->
+  <h3>ט. תוקף ותנאים</h3>
+  <p>
+    הסכם זה תקף לשנה חקלאית אחת מיום הרכישה.
+    בתום השנה, חוזרת הבעלות ההלכתית לחקלאי אוטומטית ללא צורך במעשה נוסף.
+    חידוש לשנה הבאה יהיה אפשרי דרך האתר.
+  </p>
+  <p>
+    המיזם שומר לעצמו את הזכות לבטל עסקה ולהחזיר תשלום במלואו
+    במקרה שהשדה אינו כשיר לקיום המצוות, בהתאם לפסיקת הרב המפקח.
+  </p>
+
+  <!-- ─── חתימות ─── -->
+  <div class="signature-section">
+    <p style="text-align:center;font-size:.9rem;color:#555;margin-bottom:4px">
+      הקונה מאשר בחתימתו כי קרא, הבין והסכים לכל תנאי הסכם זה
+    </p>
+    <p style="text-align:center;font-size:.82rem;color:#888;margin-bottom:16px">
+      (ברכישה דיגיטלית, אישור התשלום משמש כחתימה דיגיטלית מחייבת)
+    </p>
+    <div class="sig-row">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <p>חתימת הקונה</p>
+        <p id="sig-buyer-name">_______________</p>
+        <p>תאריך: _______________</p>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <p>נציג מיזם "ארבע אמותיי"</p>
+        <p>תאריך: _______________</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    חוזה זה מופק אוטומטית עם השלמת הרכישה באתר ארבע אמותיי ·
+    לפניות: <span dir="ltr">contact@arba-amotai.co.il</span>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById("doc-date").textContent =
+    new Date().toLocaleDateString("he-IL", { year:"numeric", month:"long", day:"numeric" });
+  document.getElementById("doc-id").textContent =
+    "TXN-" + Date.now().toString(36).toUpperCase();
+
+  // Pre-fill from URL params (when called from app.js)
+  const p = new URLSearchParams(location.search);
+  if (p.get("name"))     document.getElementById("buyer-name").textContent    = p.get("name");
+  if (p.get("field"))    document.getElementById("field-name").textContent    = p.get("field");
+  if (p.get("location")) document.getElementById("field-location").textContent = p.get("location");
+  if (p.get("cells"))    document.getElementById("cells-count").textContent   = p.get("cells") + " חלקות";
+  if (p.get("area"))     document.getElementById("cells-area").textContent    = p.get("area") + " מ\"ר";
+  if (p.get("total"))    document.getElementById("total-paid").textContent    = "₪" + p.get("total");
+  if (p.get("name"))     document.getElementById("sig-buyer-name").textContent = p.get("name");
+</script>
+</body>
+</html>

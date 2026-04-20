@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ארבע אמותיי — מפת שדות</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-content">
+      <a href="index.html" class="logo" style="text-decoration:none">
+        <span class="logo-icon">🌾</span>
+        <div class="logo-text">
+          <h1 data-i18n="hero_title">ארבע אמותיי</h1>
+          <p id="header-subtitle" data-i18n="map_header_subtitle">מפת שדות</p>
+        </div>
+      </a>
+      <nav class="header-nav" id="header-nav"></nav>
+      <div class="header-user" id="header-user"></div>
+      <div id="lang-switcher-map"></div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="main-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+
+        <!-- Search -->
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" data-i18n="map_search" placeholder="חפש שכונה, עיר, שדה..." />
+          <div class="search-results" id="search-results"></div>
+        </div>
+
+        <!-- ═══ BUYER: Fields List ═══ -->
+        <div id="buyer-fields-section" style="display:none">
+          <div class="section-label">
+            <i class="fa-solid fa-wheat-awn"></i>
+            <span data-i18n="map_fields">שדות זמינים לרכישה</span>
+          </div>
+          <div class="fields-list" id="fields-list">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- ═══ FARMER: mode switcher ═══ -->
+        <div class="mode-card" id="farmer-tools" style="display:none">
+          <h3 data-i18n="map_farmer_tools">כלי חקלאי</h3>
+          <div class="mode-buttons">
+            <button class="mode-btn active" id="mode-view">
+              <i class="fa-solid fa-eye"></i> <span data-i18n="map_mode_view">צפייה</span>
+            </button>
+            <button class="mode-btn" id="mode-draw">
+              <i class="fa-solid fa-draw-polygon"></i> <span data-i18n="map_mode_draw">סמן שטח</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Draw hint (farmer) -->
+        <div class="info-card" id="draw-hint" style="display:none">
+          <i class="fa-solid fa-circle-info"></i>
+          <p data-i18n="map_draw_hint">לחץ וגרור על המפה כדי לסמן שטח חדש. המערכת תחלק לחלקות 2.306×2.306 מ׳ אוטומטית.</p>
+        </div>
+
+        <!-- Field info panel -->
+        <div class="field-panel" id="field-panel" style="display:none">
+          <div class="field-header">
+            <h3 id="field-name">שם השדה</h3>
+            <span class="field-badge" id="field-badge">פעיל</span>
+          </div>
+          <div class="field-owner" id="field-owner-row" style="display:none">
+            <i class="fa-solid fa-tractor"></i>
+            <span id="field-owner-name"></span>
+          </div>
+          <div class="field-stats">
+            <div class="stat">
+              <span class="stat-value" id="stat-total">0</span>
+              <span class="stat-label" data-i18n="map_stat_total">סה"כ</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value green" id="stat-available">0</span>
+              <span class="stat-label" data-i18n="map_available">פנויות</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value red" id="stat-taken">0</span>
+              <span class="stat-label" data-i18n="map_stat_taken">נמכרו</span>
+            </div>
+          </div>
+          <p class="field-desc-text" id="field-desc-text"></p>
+
+          <!-- תמונות מהשדה -->
+          <div id="field-photos-section" style="margin-top:10px;display:none">
+            <div class="photos-header">
+              <div class="section-label" style="font-size:.72rem;padding:0">
+                <i class="fa-solid fa-camera"></i>
+                <span>תמונות מהשדה</span>
+              </div>
+              <label class="btn-add-photo" id="btn-add-photo" title="הוסף תמונה / צלם" style="display:none">
+                <i class="fa-solid fa-plus"></i>
+                <input type="file" accept="image/*" id="photo-upload-input"
+                  multiple style="display:none" onchange="handlePhotoUpload(this)" />
+              </label>
+            </div>
+            <div class="photos-strip" id="photos-strip">
+              <div class="photos-empty" id="photos-empty">אין תמונות עדיין</div>
+            </div>
+          </div>
+
+          <div id="farmer-field-actions" style="display:none;margin-top:10px">
+            <button class="btn-action green-btn" id="btn-publish">
+              <i class="fa-solid fa-globe"></i> <span data-i18n="map_publish">פרסם שדה לקונים</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Selection / Purchase panel (buyer only) -->
+        <div class="selection-panel" id="selection-panel" style="display:none">
+          <div class="sel-header">
+            <h3 data-i18n="map_sel_header">החלקות שבחרת</h3>
+            <button class="sel-clear" id="btn-clear-sel" title="נקה הכל">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+          <div class="selected-list" id="selected-list"></div>
+          <div class="purchase-summary-box">
+            <div class="ps-row">
+              <span data-i18n="map_cells">חלקות</span>
+              <span id="sel-count">0</span>
+            </div>
+            <div class="ps-row">
+              <span data-i18n="map_area">שטח כולל</span>
+              <span id="sel-area">0 מ"ר</span>
+            </div>
+            <div class="ps-row total">
+              <span data-i18n="map_total">סה"כ לתשלום</span>
+              <span id="sel-price">₪0</span>
+            </div>
+          </div>
+          <button class="btn-buy full-width" id="btn-checkout">
+            <i class="fa-solid fa-credit-card"></i>
+            <span data-i18n="map_buy">רכוש חלקות</span>
+          </button>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend-card">
+          <h4 data-i18n="map_legend_title">מקרא</h4>
+          <div class="legend-items">
+            <div class="legend-item"><span class="legend-color available"></span> <span data-i18n="map_legend_avail">פנויה לרכישה</span></div>
+            <div class="legend-item"><span class="legend-color selected"></span>  <span data-i18n="map_legend_selected">נבחרה על ידך</span></div>
+            <div class="legend-item"><span class="legend-color taken"></span>     <span data-i18n="map_legend_taken">נמכרה</span></div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Map -->
+    <div class="map-wrap">
+      <div id="map"></div>
+      <div class="zoom-hint" id="zoom-hint">
+        <i class="fa-solid fa-magnifying-glass-plus"></i>
+        <span data-i18n="map_zoom_hint">התקרב לשדה כדי לראות חלקות</span>
+      </div>
+      <button class="fab" id="fab-sidebar"><i class="fa-solid fa-list"></i></button>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       PAYMENT MODAL — Multi-step
+  ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-payment" style="display:none">
+    <div class="modal payment-modal">
+      <button class="modal-close" id="pay-close">✕</button>
+
+      <!-- Step indicator -->
+      <div class="pay-steps">
+        <div class="pay-step active" id="pstep-1"><span>1</span> <span data-i18n="pay_summary">סיכום</span></div>
+        <div class="pay-step-line"></div>
+        <div class="pay-step" id="pstep-2"><span>2</span> <span data-i18n="pay_payment">תשלום</span></div>
+        <div class="pay-step-line"></div>
+        <div class="pay-step" id="pstep-3"><span>3</span> <span data-i18n="pay_confirm">אישור</span></div>
+      </div>
+
+      <!-- ── Step 1: Order Summary ── -->
+      <div class="pay-screen" id="pay-screen-1">
+        <div class="pay-field-tag" id="pay-field-tag">
+          <i class="fa-solid fa-wheat-awn"></i>
+          <span id="pay-field-name">שם השדה</span>
+        </div>
+        <h2 class="pay-title" data-i18n="pay_summary">סיכום הזמנה</h2>
+
+        <div class="order-summary">
+          <div class="os-row">
+            <span class="os-label" data-i18n="pay_os_cells">מספר חלקות</span>
+            <span class="os-val" id="os-cells">0</span>
+          </div>
+          <div class="os-row">
+            <span class="os-label" data-i18n="pay_os_size">שטח חלקה</span>
+            <span class="os-val">2.306 × 2.306 מ׳</span>
+          </div>
+          <div class="os-row">
+            <span class="os-label" data-i18n="pay_os_area">שטח כולל</span>
+            <span class="os-val" id="os-area">0 מ"ר</span>
+          </div>
+          <div class="os-row">
+            <span class="os-label" data-i18n="pay_unit">מחיר לחלקה</span>
+            <span class="os-val" id="os-price-per-cell">₪300 / שנה</span>
+          </div>
+          <div class="os-divider"></div>
+          <div class="os-row total">
+            <span class="os-label" data-i18n="pay_os_total">סה"כ לתשלום</span>
+            <span class="os-val" id="os-total">₪0</span>
+          </div>
+        </div>
+
+        <div class="demo-payment-note">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong data-i18n="pay_dev_title">שלב פיתוח — תשלום לא פעיל</strong>
+            <p data-i18n="pay_dev_desc">בגרסה הסופית יתאפשר תשלום מאובטח בכרטיס אשראי דרך חברת הסליקה.</p>
+          </div>
+        </div>
+
+        <div class="poor-fund-note">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+          <div>
+            <strong data-i18n="pay_poor_title">רוב הכסף הולך לעניים</strong>
+            <p id="poor-fund-breakdown">₪150 מכל רכישה מועברים ישירות לקרן ארבע אמותיי לחלוקה לעניים</p>
+          </div>
+        </div>
+
+        <div class="contract-note">
+          <i class="fa-solid fa-file-contract"></i>
+          <span data-i18n="pay_contract_note">לאחר התשלום יישלח אליך חוזה רכישה ושטר מכר הלכתי לחתימה דיגיטלית</span>
+        </div>
+
+        <button class="btn-buy full-width" id="btn-to-payment">
+          <span data-i18n="pay_proceed">המשך לתשלום</span> <i class="fa-solid fa-arrow-left"></i>
+        </button>
+      </div>
+
+      <!-- ── Step 2: Payment ── -->
+      <div class="pay-screen" id="pay-screen-2" style="display:none">
+        <h2 class="pay-title" data-i18n="pay_details_title">פרטי תשלום</h2>
+
+        <form id="payment-form" onsubmit="processPayment(event)">
+          <div class="form-group">
+            <label data-i18n="pay_fullname">שם מלא</label>
+            <input type="text" id="pf-name" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="pay_email_contract">אימייל לשליחת החוזה</label>
+            <input type="email" id="pf-email" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="pay_dedication_label">הקדשה (אופציונלי)</label>
+            <input type="text" id="pf-dedication" data-i18n="pay_dedication_ph" placeholder="לעילוי נשמת..." />
+          </div>
+
+          <div class="card-section">
+            <div class="card-section-title">
+              <i class="fa-solid fa-lock"></i>
+              <span data-i18n="pay_secure">תשלום מאובטח</span>
+              <span class="card-icons">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" height="16" alt="" style="filter:grayscale(1);opacity:.5" />
+                <i class="fa-brands fa-cc-visa" style="font-size:1.3rem;color:#1a1f71"></i>
+                <i class="fa-brands fa-cc-mastercard" style="font-size:1.3rem;color:#eb001b"></i>
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="pay_card_num">מספר כרטיס</label>
+              <div class="card-input-wrap">
+                <i class="fa-regular fa-credit-card card-input-icon"></i>
+                <input type="text" id="pf-card" placeholder="0000 0000 0000 0000"
+                  maxlength="19" inputmode="numeric" autocomplete="cc-number" required />
+              </div>
+            </div>
+
+            <div class="card-row">
+              <div class="form-group">
+                <label data-i18n="pay_expiry">תוקף</label>
+                <input type="text" id="pf-expiry" placeholder="MM/YY"
+                  maxlength="5" inputmode="numeric" autocomplete="cc-exp" required />
+              </div>
+              <div class="form-group">
+                <label data-i18n="pay_cvv">CVV</label>
+                <div class="card-input-wrap">
+                  <input type="text" id="pf-cvv" placeholder="123"
+                    maxlength="4" inputmode="numeric" autocomplete="cc-csc" required />
+                  <i class="fa-solid fa-circle-question card-cvv-hint" title="3 ספרות בגב הכרטיס"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-buy full-width" id="btn-pay-submit">
+            <i class="fa-solid fa-lock"></i>
+            <span id="btn-pay-label">שלם ₪0</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- ── Step 3: Success ── -->
+      <div class="pay-screen" id="pay-screen-3" style="display:none">
+        <div class="success-anim">
+          <div class="success-ring"><i class="fa-solid fa-check"></i></div>
+        </div>
+        <h2 class="pay-title" data-i18n="pay_success">!תזכה במצוות</h2>
+        <p class="success-sub" data-i18n="pay_done">הרכישה הושלמה — הקניין תופס כדין</p>
+
+        <div class="success-details">
+          <div class="sd-row">
+            <i class="fa-solid fa-user"></i>
+            <span id="sd-buyer"></span>
+          </div>
+          <div class="sd-row">
+            <i class="fa-solid fa-wheat-awn"></i>
+            <span id="sd-field">שם השדה</span>
+          </div>
+          <div class="sd-row">
+            <i class="fa-solid fa-grid-2"></i>
+            <span id="sd-cells">0 חלקות | 0 מ"ר</span>
+          </div>
+          <div class="sd-row">
+            <i class="fa-solid fa-shekel-sign"></i>
+            <span id="sd-total">₪0</span>
+          </div>
+          <div class="sd-row" id="sd-dedication-row" style="display:none">
+            <i class="fa-solid fa-heart"></i>
+            <span id="sd-dedication"></span>
+          </div>
+        </div>
+
+        <!-- Coordinates table -->
+        <div class="coord-section">
+          <div class="coord-title">
+            <i class="fa-solid fa-location-dot"></i>
+            <span data-i18n="pay_coord_title">קואורדינטות החלקות שלך</span>
+            <span class="coord-note" data-i18n="pay_coord_note">(יופיע בחוזה)</span>
+          </div>
+          <div class="coord-table-wrap">
+            <table class="coord-table">
+              <thead>
+                <tr>
+                  <th data-i18n="pay_coord_col1">חלקה</th>
+                  <th data-i18n="pay_coord_col2">קו רוחב (N)</th>
+                  <th data-i18n="pay_coord_col3">קו אורך (E)</th>
+                </tr>
+              </thead>
+              <tbody id="coord-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="contract-sent-box">
+          <i class="fa-solid fa-envelope-open-text"></i>
+          <div>
+            <strong data-i18n="pay_contract_sent_title">החוזה נשלח לאימייל שלך</strong>
+            <p data-i18n="pay_contract_sent_desc">חוזה רכישה ושטר מכר הלכתי — כולל קואורדינטות החלקות — ממתין לחתימתך הדיגיטלית.</p>
+          </div>
+        </div>
+
+        <div class="contract-terms">
+          <p data-i18n-html="pay_terms">
+            הרכישה מקנה <strong>זכות קניינית הלכתית כדין</strong> לשנה חקלאית אחת.<br/>
+            רב מפקח ממונה כשליח לביצוע: תרומות, מעשרות, פאה, לקט ושכחה.<br/>
+            <span class="shmita-note">🌿 בשנת שמיטה מצטרפת גם מצוות השמיטה.</span>
+          </p>
+        </div>
+
+        <!-- Share buttons -->
+        <div class="share-section">
+          <div class="share-label" data-i18n="pay_share_label">שתף את המצווה שלך</div>
+          <div class="share-buttons">
+            <button class="share-btn whatsapp" onclick="sharePurchase('whatsapp')" title="WhatsApp">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </button>
+            <button class="share-btn facebook" onclick="sharePurchase('facebook')" title="Facebook">
+              <i class="fa-brands fa-facebook"></i> Facebook
+            </button>
+            <button class="share-btn twitter" onclick="sharePurchase('twitter')" title="X / Twitter">
+              <i class="fa-brands fa-x-twitter"></i>
+            </button>
+            <button class="share-btn copy" onclick="sharePurchase('copy')" title="העתק קישור" id="btn-share-copy">
+              <i class="fa-solid fa-link"></i>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn-green full-width" id="btn-success-close" data-i18n="pay_back">חזור למפה</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MY PURCHASES MODAL
+  ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-my-purchases" style="display:none" onclick="if(event.target===this)closeMyPurchases()">
+    <div class="modal my-purchases-modal">
+      <button class="modal-close" onclick="closeMyPurchases()">✕</button>
+      <div class="mp-header">
+        <div class="mp-header-icon">🌾</div>
+        <div>
+          <h2 id="mp-title">הרכישות שלי</h2>
+          <p id="mp-subtitle" class="mp-subtitle"></p>
+        </div>
+      </div>
+      <div id="mp-list"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="registry.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof injectLangSwitcher === "function") {
+        injectLangSwitcher("lang-switcher-map");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ארבע אמותיי — שותפות בקיום מצוות התלויות בארץ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="grain-texture"></div>
+
+    <nav class="top-nav">
+      <div class="nav-logo">
+        <span class="nav-emblem">🌾</span>
+        <span class="nav-title" data-i18n="hero_title">ארבע אמותיי</span>
+      </div>
+      <div class="nav-links">
+        <a href="#about"   data-i18n="nav_about">אודות</a>
+        <a href="#how"     data-i18n="nav_how">איך זה עובד</a>
+        <a href="#join"    data-i18n="nav_join">הצטרף</a>
+        <a href="admin.html" style="opacity:.45;font-size:.78rem" data-i18n="nav_admin">ניהול</a>
+      </div>
+      <div id="lang-switcher-nav"></div>
+    </nav>
+
+    <div class="hero-content">
+      <div class="hero-emblem">
+        <div class="emblem-ring">
+          <span class="emblem-icon">🌾</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title" data-i18n="hero_title">ארבע אמותיי</h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">שותפות בקיום מצוות התלויות בארץ</p>
+
+      <blockquote class="hero-quote">
+        <p class="quote-text" data-i18n-html="hero_quote">
+          רָצָה הַקָּדוֹשׁ בָּרוּךְ הוּא לְזַכּוֹת אֶת יִשְׂרָאֵל,<br/>
+          לְפִיכָךְ הִרְבָּה לָהֶם תּוֹרָה וּמִצְוֹת
+        </p>
+        <cite class="quote-source" data-i18n="hero_quote_src">— משנה, מכות פרק ג' משנה ט"ז</cite>
+      </blockquote>
+
+      <div class="hero-cta">
+        <button class="cta-btn farmer" id="btn-farmer">
+          <i class="fa-solid fa-tractor"></i>
+          <span class="cta-title" data-i18n="btn_farmer">אני חקלאי</span>
+          <span class="cta-desc"  data-i18n="btn_farmer_desc">בעל שדה המעוניין לשתף</span>
+        </button>
+        <button class="cta-btn buyer" id="btn-buyer">
+          <i class="fa-solid fa-seedling"></i>
+          <span class="cta-title" data-i18n="btn_buyer">אני שותף</span>
+          <span class="cta-desc"  data-i18n="btn_buyer_desc">אמץ חלקה וקיים מצווה</span>
+        </button>
+      </div>
+
+      <a href="#about" class="scroll-hint">
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section-about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+
+        <div class="about-text">
+          <span class="section-tag" data-i18n="about_tag">על המיזם</span>
+          <h2 data-i18n="about_title">מה זה ארבע אמותיי?</h2>
+          <p data-i18n-html="about_p1">
+            "ארבע אמותיי" הוא מיזם ייחודי המאפשר לכל יהודי בעולם לרכוש
+            <strong>זכות קניינית הלכתית כדין</strong> בקרקע חקלאית בארץ ישראל
+            ולקיים מצוות פאה — אחת ממתנות העניים הקדושות המוזכרות בתורה.
+          </p>
+          <p data-i18n-html="about_p2">
+            הפאה היא פינת השדה שהחקלאי מניח ועוזב לעניים. על פי ההלכה, גודל הפאה המינימלי
+            הוא <strong>2.306 × 2.306 מטר</strong> — 4 אמות לפי שיטת
+            <strong>חזון איש</strong> (57.65 ס"מ לאמה), השיעור המחמיר ביותר.
+            ובמיזם שלנו, כל חלקה בדיוק בגודל זה.
+            הקניין מתבצע בשילוב <em>קניין כסף, קניין שטר וקניין סיטומתא</em>.
+          </p>
+          <p data-i18n-html="about_p3">
+            חקלאים ישראלים רושמים את שדותיהם, וקונים מכל העולם יכולים לרכוש חלקות
+            ולקיים מצוות ממשיות התלויות בארץ. <strong>בשנה ג' ושנה ו'</strong> במחזור
+            השמיטה מתוסף <strong>מעשר עני</strong> — הניתן ישירות לעניים.
+            <strong>בשנת שמיטה</strong> — מצטרפת גם מצוות שמיטה לכלל המצוות המתקיימות.
+          </p>
+        </div>
+
+        <div class="about-cards">
+          <div class="info-card-land">
+            <i class="fa-solid fa-book-open"></i>
+            <h3 data-i18n="about_card1_title">מצוות פאה</h3>
+            <p data-i18n="about_card1_text">"לֹא תְכַלֶּה פְּאַת שָׂדְךָ בְּקֻצְרֶךָ" — ויקרא י"ט:ט</p>
+          </div>
+          <div class="info-card-land gold">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <h3 data-i18n="about_card2_title">קניין הלכתי כדין</h3>
+            <p data-i18n="about_card2_text">כסף + שטר + סיטומתא — הקנייה תופסת כדין, לא רק סמלית</p>
+          </div>
+          <div class="info-card-land">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3 data-i18n="about_card3_title">קואורדינטות מדויקות</h3>
+            <p data-i18n="about_card3_text">כל חלקה ממופה ב-GPS — הקונה מקבל קואורדינטות בחוזה</p>
+          </div>
+          <div class="info-card-land gold">
+            <i class="fa-solid fa-leaf"></i>
+            <h3 data-i18n="about_card4_title">פאה + שמיטה</h3>
+            <p data-i18n="about_card4_text">בשנה שביעית מצטרפת מצוות שמיטה — זכה בשתי מצוות!</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section-how" id="how">
+    <div class="section-inner">
+      <span class="section-tag light" data-i18n="how_tag">איך זה עובד</span>
+      <h2 class="section-title light" data-i18n="how_subtitle">שלושה צעדים פשוטים</h2>
+
+      <div class="steps-grid">
+        <div class="step farmer-step">
+          <div class="step-num">א׳</div>
+          <div class="step-icon"><i class="fa-solid fa-tractor"></i></div>
+          <h3 data-i18n="how_step1_title">החקלאי מסמן</h3>
+          <p data-i18n="how_step1_desc">החקלאי נרשם ומסמן את שדהו על המפה. המערכת מחלקת את השדה לחלקות פאה שוות.</p>
+          <span class="step-role" data-i18n="how_step1_role">לחקלאי</span>
+        </div>
+        <div class="step buyer-step">
+          <div class="step-num">ב׳</div>
+          <div class="step-icon"><i class="fa-solid fa-map-pin"></i></div>
+          <h3 data-i18n="how_step2_title">השותף בוחר</h3>
+          <p data-i18n="how_step2_desc">כל שותף רואה את השדה מחולק לחלקות — כמו בחירת מושב בסרט — ובוחר את חלקתו.</p>
+          <span class="step-role" data-i18n="how_step2_role">לשותף</span>
+        </div>
+        <div class="step">
+          <div class="step-num">ג׳</div>
+          <div class="step-icon"><i class="fa-solid fa-star-of-david"></i></div>
+          <h3 data-i18n="how_step3_title">המצווה מתקיימת</h3>
+          <p data-i18n="how_step3_desc">בזמן הקציר, החקלאי משאיר את חלקות הפאה לעניים — המצווה מתקיימת בזכות כולם.</p>
+          <span class="step-role" data-i18n="how_step3_role">יחד</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q&A Section -->
+  <section class="section-faq" id="faq">
+    <div class="section-inner">
+      <span class="section-tag" data-i18n="faq_tag">שאלות נפוצות</span>
+      <h2 class="faq-title" data-i18n="faq_title">שאלות הלכתיות ומשפטיות</h2>
+      <p class="faq-sub">
+        <span data-i18n="faq_sub">המיזם עבר בדיקה הלכתית מעמיקה. להלן תשובות לשאלות המרכזיות.</span>
+        <span class="rabbi-badge"><i class="fa-solid fa-star-of-david"></i> <span data-i18n="faq_rabbi_badge">אישור רבני — בתהליך</span></span>
+      </p>
+
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-num">א׳</span>
+            <span data-i18n="faq_q1">שאלת "דבר שלא בא לעולם" — איך מוכרים מצוות על יבול שעוד לא צמח?</span>
+            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-a">
+            <p class="lang-he">
+              אנחנו <strong>לא מוכרים את היבול</strong>, אלא מקנים את <strong>גוף הקרקע</strong> (האדמה עצמה).
+              ברגע שהאדמה שייכת לקונה, כל מה שצומח בה ממילא שייך לו,
+              וחיוב המצוות חל עליו כדין — בדיוק כמו בעלים רגיל על שדהו.
+              <span class="src-ref" title="בבא מציעא ט"ז ע"א — דבר שלא בא לעולם; ב"ב י"ז ע"ב — מכירת גוף לפירותיו">מקור: ב"מ ט"ז; ב"ב י"ז</span>
+            </p>
+            <p class="lang-nonhe" data-i18n-html="faq_a1_en"></p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-num">ב׳</span>
+            <span data-i18n="faq_q2">שאלת "קניין בדבר שאינו מסוים" — איך הקונה יודע איזה 4 אמות שלו?</span>
+            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-a">
+            <p class="lang-he">
+              כאן נכנסת הטכנולוגיה. <strong>לכל קונה יש מספר חלקה ייחודי
+              וקואורדינטות GPS</strong> המופיעות במערכת ובחוזה.
+              זה בדיוק כמו רישום בטאבו מודרני — המקום מסוים ומוגדר
+              במפה הדיגיטלית, וממילא הקניין תופס.
+              <span class="src-ref" title="קידושין נ"ח ע"א — קניין בדבר שאינו מסוים לא תפס; כאן הדבר מסוים ע"י GPS">מקור: קיד' נ"ח</span>
+            </p>
+            <p class="lang-nonhe" data-i18n-html="faq_a2_en"></p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-num">ג׳</span>
+            <span data-i18n="faq_q3">שאלת הרישום בטאבו — החוק לא מכיר בפיצול כזה, האם הקניין תופס?</span>
+            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-a">
+            <p class="lang-he">
+              אנו משתמשים ב<strong>קניין סיטומתא</strong> (מנהג הסוחרים)
+              <span class="src-ref" title="בבא מציעא ע"ד ע"א; רמ"א חו"מ ר"א:א'">ב"מ ע"ד; רמ"א ר"א:א'</span>.
+              מכיוון שבעולם העסקי מקובל למכור זכויות חוזיות ונאמנויות,
+              זה תופס הלכתית גם ללא רישום בטאבו.
+              בנוסף, החקלאי חותם על <strong>שטר נאמנות</strong>
+              <span class="src-ref" title="קידושין כ"ו ע"א — קניין שטר בקרקע">קיד' כ"ו</span>
+              שבו הוא מודה שהשטח שייך לקונים לעניין המצוות — הגנה כפולה.
+            </p>
+            <p class="lang-nonhe" data-i18n-html="faq_a3_en"></p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-num">ד׳</span>
+            <span data-i18n="faq_q4">שאלת "קרקע שאינה עומדת להימכר" — האם החקלאי באמת מוכן למכור?</span>
+            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-a">
+            <p class="lang-he">
+              נכון, לכן השטר מנוסח כ<strong>"מכירת הגוף לפירותיו"</strong>
+              <span class="src-ref" title="בבא בתרא י"ז ע"ב; ב"ב ל"ז ע"א — מכר גוף לפירותיו">ב"ב י"ז</span>
+              — מכירה מותנית.
+              החקלאי נשאר <strong>שליח</strong> של כל הקונים ומבצע את המצוות בשמם.
+              המכירה מוגדרת למטרת קיום מצוות בלבד, עם ויתור מוחלט
+              מצד הקונה על כל זכות כניסה פיזית, בנייה או תביעה — תנאי מפורש בחוזה.
+            </p>
+            <p class="lang-nonhe" data-i18n-html="faq_a4_en"></p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-num">ה׳</span>
+            <span data-i18n="faq_q5">מי מבטיח שהפרשת תרומות ומעשרות תתבצע בפועל על כל חלקה?</span>
+            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-a">
+            <p class="lang-he">
+              אנחנו ממנים <strong>רב מפקח</strong> כשליח של כל הקונים
+              <span class="src-ref" title="קידושין מ"א ע"א — שלוחו של אדם כמותו">מקור: קיד' מ"א</span>.
+              האתר מייצר רשימת בעלים מעודכנת, והרב מבצע את הנוסח ההלכתי
+              עבור כל השמות ברשימה:
+            </p>
+            <ul class="faq-ul lang-he">
+              <li><strong>תרומות ומעשרות</strong> — מתבצעות בכל שנה
+                <span class="src-ref" title="במדבר י"ח:כ"א; דברים י"ד:כ"ב">במד' י"ח:כ"א</span></li>
+              <li><strong>פאה</strong> — מטרת המיזם העיקרית, מתקיימת בכל קציר
+                <span class="src-ref" title="ויקרא י"ט:ט; משנה פאה פ"א מ"א">ויקרא י"ט:ט</span></li>
+              <li><strong>מעשר עני</strong> — שנה ג' ושנה ו' במחזור — הכסף מגיע ישירות לעניים
+                <span class="src-ref" title="דברים י"ד:כ"ח–כ"ט; דברים כ"ו:י"ב">דב' י"ד:כ"ח</span></li>
+              <li><strong>לקט ושכחה</strong> — תלויות בתנאי הקציר בפועל ואינן ניתנות להבטחה מראש
+                <span class="src-ref" title="ויקרא י"ט:ט; דברים כ"ד:י"ט">ויקרא י"ט:ט</span></li>
+              <li><strong>ביעור וידוי מעשרות</strong> — בערב פסח של שנה ד' ושנה ז' בשמיטה
+                <span class="src-ref" title="דברים כ"ו:י"ג; משנה מעשר שני פ"ה מ"י">דב' כ"ו:י"ג</span></li>
+            </ul>
+            <p class="lang-nonhe" data-i18n-html="faq_a5_en"></p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-num">ו׳</span>
+            <span data-i18n="faq_q6">מה קורה בשנת שמיטה, ומה ההבדל בין ביעור לשמיטה?</span>
+            <i class="fa-solid fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-a">
+            <p class="lang-he">
+              מחזור השמיטה הוא שבע שנים. הנה לוח הזמנים ההלכתי:
+            </p>
+            <div class="shmita-timeline lang-he">
+              <div class="shmita-row">
+                <span class="shmita-yr">שנה א'–ב'</span>
+                <span class="shmita-act">תרומות, מעשר שני ופאה</span>
+              </div>
+              <div class="shmita-row ani-row">
+                <span class="shmita-yr">שנה ג'</span>
+                <span class="shmita-act">
+                  <strong>מעשר עני</strong> — במקום מעשר שני, ניתן ישירות לעניים
+                  <span class="src-ref" title="דברים י"ד:כ"ח–כ"ט">דב' י"ד:כ"ח</span>
+                </span>
+              </div>
+              <div class="shmita-row highlight">
+                <span class="shmita-yr">שנה ד' — ערב פסח <span class="now-badge">◀ עכשיו</span></span>
+                <span class="shmita-act">
+                  <strong>ביעור וידוי מעשרות</strong> — אושר בפסח השנה!
+                  <span class="src-ref" title="דברים כ"ו:י"ב–ט"ו; משנה מעשר שני פ"ה">דב' כ"ו:י"ב</span>
+                </span>
+              </div>
+              <div class="shmita-row">
+                <span class="shmita-yr">שנה ד'–ה'</span>
+                <span class="shmita-act">תרומות, מעשר שני ופאה</span>
+              </div>
+              <div class="shmita-row ani-row">
+                <span class="shmita-yr">שנה ו'</span>
+                <span class="shmita-act">
+                  <strong>מעשר עני</strong> — במקום מעשר שני, ניתן ישירות לעניים
+                  <span class="src-ref" title="דברים כ"ו:י"ב">דב' כ"ו:י"ב</span>
+                </span>
+              </div>
+              <div class="shmita-row highlight gold-row">
+                <span class="shmita-yr">שנה ז' — ערב פסח</span>
+                <span class="shmita-act">
+                  <strong>ביעור וידוי מעשרות</strong>
+                  <span class="src-ref" title="דברים כ"ו:י"ב–ט"ו">דב' כ"ו:י"ב</span>
+                </span>
+              </div>
+              <div class="shmita-row gold-row">
+                <span class="shmita-yr">שנה ז' — כל השנה</span>
+                <span class="shmita-act">
+                  <strong>מצוות שמיטה!</strong> קדושת שביעית, הפקר
+                  <span class="src-ref" title="שמות כ"ג:י"א; ויקרא כ"ה:ב–ז">ויקרא כ"ה:ב</span>
+                </span>
+              </div>
+            </div>
+            <p class="lang-he" style="margin-top:10px">
+              הקונה — כבעל הקרקע הלכתי — זוכה בקיום מצוות שמיטה בשנה השביעית
+              בנוסף לפאה. המיזם ישלח עדכונים לפני כל אחד מהמועדים הללו.
+            </p>
+            <p class="lang-nonhe" data-i18n-html="faq_a6_en"></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sources block -->
+      <div class="sources-block">
+        <button class="sources-toggle" onclick="toggleSources(this)">
+          <i class="fa-solid fa-scroll"></i>
+          <span data-i18n="faq_sources_btn">מקורות הלכתיים מלאים</span>
+          <i class="fa-solid fa-chevron-down" style="margin-right:auto;font-size:.75rem"></i>
+        </button>
+        <div class="sources-body" id="sources-body" style="display:none">
+          <div class="sources-grid">
+            <div class="src-cat">
+              <h4>מצוות מתנות עניים</h4>
+              <ul>
+                <li><strong>פאה</strong> — ויקרא י"ט:ט; ויקרא כ"ג:כ"ב; משנה פאה פ"א מ"א</li>
+                <li><strong>לקט</strong> — ויקרא י"ט:ט; דברים כ"ד:י"ט; משנה פאה פ"ד</li>
+                <li><strong>שכחה</strong> — דברים כ"ד:י"ט; משנה פאה פ"ו; רמב"ם מתנ"ע פ"ה</li>
+              </ul>
+            </div>
+            <div class="src-cat">
+              <h4>תרומות ומעשרות</h4>
+              <ul>
+                <li><strong>מעשר ראשון</strong> — במדבר י"ח:כ"א–כ"ד; רמב"ם מעשר פ"א</li>
+                <li><strong>מעשר שני</strong> — דברים י"ד:כ"ב; רמב"ם מעשר שני פ"א</li>
+                <li><strong>מעשר עני</strong> — דברים י"ד:כ"ח; דברים כ"ו:י"ב</li>
+                <li><strong>ביעור וידוי</strong> — דברים כ"ו:י"ג–ט"ו; משנה מעשר שני פ"ה מ"י</li>
+              </ul>
+            </div>
+            <div class="src-cat">
+              <h4>שמיטה</h4>
+              <ul>
+                <li><strong>מצוות שמיטה</strong> — שמות כ"ג:י–י"א; ויקרא כ"ה:א–ז</li>
+                <li><strong>קדושת שביעית</strong> — ויקרא כ"ה:יב; רמב"ם שמו"י פ"ד</li>
+                <li><strong>הפקר פירות שביעית</strong> — ויקרא כ"ה:ו–ז; תוספתא שביעית פ"ח</li>
+              </ul>
+            </div>
+            <div class="src-cat">
+              <h4>שיעור האמה — מידות</h4>
+              <ul>
+                <li><strong>חזון איש</strong> — 57.65 ס"מ לאמה (4 אמות = 2.306 מ') — השיעור המחמיר; חזון איש, מידות ושיעורין א'</li>
+                <li><strong>רב משה פיינשטיין</strong> — 53.98 ס"מ לאמה; אגרות משה, או"ח א' ר"ה</li>
+                <li><strong>ערוך השולחן</strong> — 48–50 ס"מ לאמה; ערוה"ש, הלכות שבת שמג</li>
+                <li>אנו נוקטים בשיעור חזון איש לחומרא בכל מצוות הכרוכות בגודל החלקה</li>
+              </ul>
+            </div>
+            <div class="src-cat">
+              <h4>דיני קניין</h4>
+              <ul>
+                <li><strong>קניין כסף</strong> — קידושין ב' ע"א; רמב"ם מכירה פ"א</li>
+                <li><strong>קניין שטר</strong> — קידושין כ"ו ע"א; ב"ב עז ע"א</li>
+                <li><strong>קניין סיטומתא</strong> — בבא מציעא ע"ד ע"א; רמ"א חו"מ ר"א:א'</li>
+                <li><strong>דבר שלא בא לעולם</strong> — ב"מ ט"ז ע"א; ב"מ ל"ג ע"ב</li>
+                <li><strong>מכירת גוף לפירותיו</strong> — בבא בתרא י"ז ע"ב; רשב"א</li>
+              </ul>
+            </div>
+            <div class="src-cat">
+              <h4>שליחות</h4>
+              <ul>
+                <li><strong>שלוחו של אדם כמותו</strong> — קידושין מ"א ע"א; קידושין מ"ב ע"ב</li>
+                <li><strong>מינוי שליח לקיום מצוות</strong> — ב"ק ק"ב ע"ב; שו"ע חו"מ קפ"ב</li>
+              </ul>
+            </div>
+            <div class="src-cat">
+              <h4>אריסות</h4>
+              <ul>
+                <li><strong>חוזה אריסות</strong> — בבא מציעא מ"ד ע"ב, ק"ג ע"א</li>
+                <li><strong>אריס כמשתמש בקרקע</strong> — רמב"ם שכירות פ"ח</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Join Section -->
+  <section class="section-join" id="join">
+    <div class="section-inner narrow">
+      <span class="section-tag" data-i18n="join_tag">הצטרפות</span>
+      <h2 data-i18n="join_title">בחר את תפקידך</h2>
+      <p class="join-desc" data-i18n="join_desc">
+        בין אם אתה חקלאי המבקש לשתף את שדך, או יהודי המבקש לקיים מצווה התלויה בארץ —
+        מקומך כאן.
+      </p>
+
+      <div class="join-cards">
+
+        <!-- כרטיס חקלאי -->
+        <div class="join-card" id="join-farmer">
+          <div class="join-card-icon farmer-bg">
+            <i class="fa-solid fa-tractor"></i>
+          </div>
+          <h3 data-i18n="join_farmer">אני חקלאי</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_farmer_li1">סמן את שדך על המפה</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_farmer_li2">קבל שותפים מכל העולם</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_farmer_li3">ניהול מלא של השדות שלך</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_farmer_li4">ממשק פשוט ונוח</span></li>
+          </ul>
+          <button class="join-btn farmer" onclick="openLogin('farmer')">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="join_farmer_btn">כניסה כחקלאי</span>
+          </button>
+        </div>
+
+        <!-- כרטיס שותף מתחדש -->
+        <div class="join-card renew-card" id="join-renew">
+          <div class="join-badge renew-badge" data-i18n="join_renew_badge">מומלץ</div>
+          <div class="join-card-icon renew-bg">
+            <i class="fa-solid fa-rotate"></i>
+          </div>
+          <h3 data-i18n="join_renew_h3">שותף מתחדש</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_renew_li1">מנוי שנתי — מחודש אוטומטית</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_renew_li2">קיים מצוות ברציפות כל שנה</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_renew_li3">קבל עדכונים לפני כל מועד הלכתי</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_renew_li4">חוזה + קואורדינטות GPS</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_renew_li5">מעשר עני לעניים בשנה ג' וו'</span></li>
+          </ul>
+          <button class="join-btn renew" onclick="openLogin('buyer', 'renew')">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="join_renew_btn">הצטרף כשותף מתחדש</span>
+          </button>
+        </div>
+
+        <!-- כרטיס שותף רגיל -->
+        <div class="join-card" id="join-regular">
+          <div class="join-card-icon buyer-bg">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <h3 data-i18n="join_regular_h3">שותף רגיל</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_regular_li1">רכישה חד-פעמית לשנה אחת</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_regular_li2">בחר חלקה ספציפית על המפה</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_regular_li3">חוזה + קואורדינטות GPS</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_regular_li4">ניתן לחידוש ידני בכל שנה</span></li>
+            <li><i class="fa-solid fa-check"></i> <span data-i18n="join_regular_li5">מעשר עני לעניים בשנה ג' וו'</span></li>
+          </ul>
+          <button class="join-btn buyer" onclick="openLogin('buyer', 'regular')">
+            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="join_regular_btn">כניסה כשותף רגיל</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span>🌾</span>
+        <span data-i18n="footer_logo">ארבע אמותיי</span>
+      </div>
+      <p class="footer-verse">
+        <span data-i18n="footer_verse">"וּבְקֻצְרְכֶם אֶת קְצִיר אַרְצְכֶם לֹא תְכַלֶּה פְּאַת שָׂדְךָ לְקַצֹּר"</span><br/>
+        <small data-i18n="footer_verse_src">ויקרא כ"ג:כ"ב</small>
+      </p>
+      <p class="footer-copy" data-i18n="footer_copy">© ארבע אמותיי · כל הזכויות שמורות</p>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="login-modal" style="display:none">
+    <div class="login-modal">
+      <button class="modal-close-btn" onclick="closeLogin()">✕</button>
+
+      <div class="login-header" id="login-header">
+        <!-- filled by JS -->
+      </div>
+
+      <!-- Tabs: כניסה / הרשמה -->
+      <div class="modal-mode-tabs" id="modal-mode-tabs">
+        <button type="button" class="mode-tab" id="tab-login"    onclick="switchModalMode('login')">כניסה</button>
+        <button type="button" class="mode-tab active" id="tab-register" onclick="switchModalMode('register')">הרשמה</button>
+      </div>
+
+      <!-- שגיאת כניסה -->
+      <div class="login-error" id="login-error">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="login-error-text">אימייל/פלאפון או סיסמה שגויים</span>
+      </div>
+
+      <!-- מיקום קונה — זיהוי שקט ברקע -->
+      <div id="lf-buyer-location" style="display:none">
+        <input type="checkbox" id="lf-buyer-loc-share" style="display:none" />
+        <div id="buyer-location-bar" style="display:none">
+          <span id="buyer-location-text"></span>
+        </div>
+      </div>
+
+      <form id="login-form" onsubmit="submitLogin(event)">
+
+        <!-- כניסה: מזהה בלבד (נראה רק ב-login mode) -->
+        <div class="lf-group lf-login-only" id="lf-identifier-group" style="display:none">
+          <label>אימייל / מספר פלאפון</label>
+          <input type="text" id="lf-identifier" placeholder="israel@example.com  או  050-0000000" autocomplete="username" />
+        </div>
+        <div class="lf-group">
+          <label data-i18n="login_name">שם מלא</label>
+          <input type="text" id="lf-name" placeholder="ישראל ישראלי" required />
+        </div>
+        <div class="lf-group">
+          <label data-i18n="login_email">אימייל</label>
+          <input type="email" id="lf-email" placeholder="israel@example.com" required />
+        </div>
+        <div class="lf-group">
+          <label>
+            <span data-i18n="login_phone">מספר פלאפון</span>
+            <span class="req-badge" data-i18n="login_notify">לקבלת התראות</span>
+          </label>
+          <input type="tel" id="lf-phone" placeholder="050-0000000" />
+        </div>
+
+        <!-- חקלאי: שם חווה -->
+        <div class="lf-group" id="lf-farm-group" style="display:none">
+          <label data-i18n="login_farm">שם המשק / חוות</label>
+          <input type="text" id="lf-farm" placeholder="חווה X, מושב Y..." />
+        </div>
+
+        <!-- חקלאי: כתובת שדה + גיאוקוד -->
+        <div class="lf-group" id="lf-field-address-group" style="display:none">
+          <label data-i18n="login_field_addr">כתובת השדה</label>
+          <div class="address-row">
+            <input type="text" id="lf-field-address" placeholder="למשל: שכונת היסמין, קרית גת" />
+            <button type="button" class="btn-geocode" id="btn-geocode" title="חפש כתובת">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+          <span class="address-status" id="address-status"></span>
+        </div>
+
+        <!-- חקלאי: GPS -->
+        <div class="lf-group" id="lf-gps-group" style="display:none">
+          <label class="gps-label">
+            <input type="checkbox" id="lf-gps" />
+            <span class="gps-check-box"><i class="fa-solid fa-check"></i></span>
+            <span><span data-i18n="login_gps">שתף את מיקומי הנוכחי</span> <span class="gps-badge"><i class="fa-solid fa-location-dot"></i> GPS</span></span>
+          </label>
+          <span class="address-status" id="gps-status"></span>
+        </div>
+
+        <!-- חקלאי: פרטי הרב המשגיח -->
+        <div id="lf-rabbi-group" style="display:none">
+          <div class="lf-section-divider">
+            <i class="fa-solid fa-star-of-david"></i>
+            <span data-i18n="login_rabbi">פרטי הרב המשגיח על השדה</span>
+          </div>
+          <div class="lf-group">
+            <label><span data-i18n="login_rabbi_name">שם הרב</span> <span class="req-badge" data-i18n="login_required">חובה</span></label>
+            <input type="text" id="lf-rabbi-name" placeholder='הרב ישראל ישראלי' />
+          </div>
+          <div class="lf-group">
+            <label data-i18n="login_rabbi_phone">טלפון הרב</label>
+            <input type="tel" id="lf-rabbi-phone" placeholder="050-0000000" />
+          </div>
+          <div class="lf-group">
+            <label><span data-i18n="login_rabbi_kashrut">גוף הכשרות</span> <span class="req-badge" data-i18n="login_required">חובה</span></label>
+            <input type="text" id="lf-rabbi-kashrut" placeholder="למשל: בד״צ ירושלים, רב מקומי..." />
+          </div>
+        </div>
+
+        <!-- קונה: כתובת למשלוח החוזה -->
+        <div class="lf-group" id="lf-address-group" style="display:none">
+          <label><span data-i18n="login_address">כתובת למשלוח החוזה</span> <span class="req-badge" data-i18n="login_required2">נדרש</span></label>
+          <input type="text" id="lf-address" placeholder="רחוב הרצל 1, תל אביב" />
+        </div>
+
+        <!-- סיסמה (נראה תמיד) -->
+        <div class="lf-group">
+          <label>סיסמה <span class="req-badge">חובה</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="lf-password" placeholder="לפחות 6 תווים" minlength="6" required autocomplete="current-password" />
+            <button type="button" class="pw-toggle" onclick="togglePwVisibility()" title="הצג/הסתר סיסמה">
+              <i class="fa-solid fa-eye" id="pw-eye-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="login-submit" id="login-submit-btn">
+          <span id="login-submit-label">הרשמה וכניסה למפה</span>
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="registry.js"></script>
+  <script src="i18n.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>

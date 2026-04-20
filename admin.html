@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ארבע אמותיי — ניהול</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- Login Gate -->
+  <div id="admin-gate">
+    <div class="gate-card">
+      <div class="gate-icon">🛡️</div>
+      <h2>כניסת מנהל</h2>
+      <input type="password" id="admin-password" placeholder="סיסמת מנהל" />
+      <button onclick="checkPassword()">כניסה</button>
+      <p class="gate-err" id="gate-err" style="display:none">סיסמה שגויה</p>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="admin-panel" style="display:none">
+
+    <header class="adm-header">
+      <div class="adm-logo">
+        <span>🌾</span>
+        <div>
+          <h1>ארבע אמותיי</h1>
+          <p>פאנל ניהול</p>
+        </div>
+      </div>
+      <div class="adm-header-actions">
+        <a href="index.html" class="adm-link"><i class="fa-solid fa-house"></i> עמוד ראשי</a>
+        <button class="adm-logout" onclick="adminLogout()"><i class="fa-solid fa-right-from-bracket"></i> יציאה</button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+
+      <!-- Stats row -->
+      <div class="stats-row" id="stats-row"></div>
+
+      <!-- Toolbar -->
+      <div class="adm-toolbar">
+        <div class="adm-filters">
+          <button class="filter-btn active" data-role="all"   onclick="filterRole('all')">כולם</button>
+          <button class="filter-btn"        data-role="buyer"  onclick="filterRole('buyer')">קונים</button>
+          <button class="filter-btn"        data-role="farmer" onclick="filterRole('farmer')">חקלאים</button>
+        </div>
+        <div class="adm-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="adm-search" placeholder="חיפוש לפי שם / מייל / טלפון..." oninput="renderTable()" />
+        </div>
+        <button class="adm-notify-btn" id="btn-notify-selected" onclick="openNotifyModal()" disabled>
+          <i class="fa-solid fa-bell"></i> שלח הודעה לנבחרים
+        </button>
+        <button class="adm-excel-btn" onclick="exportToExcel()">
+          <i class="fa-solid fa-file-excel"></i> הורד Excel
+        </button>
+      </div>
+
+      <!-- Users table -->
+      <div class="table-wrap">
+        <table class="adm-table" id="adm-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="chk-all" onchange="toggleSelectAll(this)" /></th>
+              <th>שם</th>
+              <th>מייל</th>
+              <th>טלפון</th>
+              <th>תפקיד</th>
+              <th>כתובת / שם חווה</th>
+              <th>רכישות</th>
+              <th>תאריך הצטרפות</th>
+              <th>פעולות</th>
+            </tr>
+          </thead>
+          <tbody id="adm-tbody"></tbody>
+        </table>
+        <div id="adm-empty" class="adm-empty" style="display:none">
+          <i class="fa-solid fa-users-slash"></i>
+          <p>לא נמצאו משתמשים</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       NOTIFICATION MODAL
+  ══════════════════════════════════════════ -->
+  <div class="adm-modal-overlay" id="notify-modal" style="display:none">
+    <div class="adm-modal">
+      <button class="adm-modal-close" onclick="closeNotifyModal()">✕</button>
+      <h2><i class="fa-solid fa-bell"></i> שליחת הודעה</h2>
+
+      <div class="notify-recipients" id="notify-recipients"></div>
+
+      <div class="form-group">
+        <label>סוג הודעה</label>
+        <select id="notify-type" onchange="onNotifyTypeChange()">
+          <option value="pea">✅ בוצעה מצוות פאה</option>
+          <option value="terumot">🌾 בוצעו תרומות ומעשרות</option>
+          <option value="biur">🔥 תזכורת ביעור וידוי</option>
+          <option value="shmita">🌿 שנת שמיטה מתקרבת</option>
+          <option value="custom">✏️ הודעה מותאמת אישית</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>נושא</label>
+        <input type="text" id="notify-subject" />
+      </div>
+
+      <div class="form-group">
+        <label>תוכן ההודעה</label>
+        <textarea id="notify-body" rows="6"></textarea>
+      </div>
+
+      <div class="notify-channels">
+        <label class="channel-check">
+          <input type="checkbox" id="ch-email" checked />
+          <i class="fa-solid fa-envelope"></i> מייל
+        </label>
+        <label class="channel-check">
+          <input type="checkbox" id="ch-sms" checked />
+          <i class="fa-solid fa-mobile-screen"></i> SMS
+        </label>
+      </div>
+
+      <div class="notify-actions">
+        <button class="adm-btn-primary" onclick="sendNotifications()">
+          <i class="fa-solid fa-paper-plane"></i> שלח
+        </button>
+        <button class="adm-btn-secondary" onclick="closeNotifyModal()">ביטול</button>
+      </div>
+
+      <!-- Generated output -->
+      <div id="notify-output" style="display:none">
+        <hr style="margin:18px 0;border-color:#e0e6ef" />
+        <h3 style="margin-bottom:10px;font-size:.95rem">📋 ערוצי שליחה שנוצרו</h3>
+        <div id="notify-email-out"></div>
+        <div id="notify-sms-out"></div>
+        <div class="notify-log-note">
+          <i class="fa-solid fa-circle-check" style="color:#2d7a45"></i>
+          ההודעה נרשמה ביומן המשתמשים
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER DETAIL MODAL -->
+  <div class="adm-modal-overlay" id="user-modal" style="display:none">
+    <div class="adm-modal adm-modal-wide">
+      <button class="adm-modal-close" onclick="closeUserModal()">✕</button>
+      <h2 id="um-name"></h2>
+      <div class="um-meta" id="um-meta"></div>
+
+      <h3 style="margin:16px 0 8px;font-size:.9rem;color:#566573">היסטוריית רכישות</h3>
+      <div id="um-purchases"></div>
+
+      <h3 style="margin:16px 0 8px;font-size:.9rem;color:#566573">יומן הודעות</h3>
+      <div id="um-notifications"></div>
+    </div>
+  </div>
+
+  <script src="registry.js"></script>
+  <script src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
